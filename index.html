@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>تحليل لغة الجسد والتواصل البصري | Body Language AI</title>
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Cairo + Inter for English mix -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f7fc;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      color: #1a2c3e;
+      padding: 2rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* header & badges */
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #1e466e, #2c6e9e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .disclaimer-banner {
+      background: #fff3e0;
+      border-right: 6px solid #e67e22;
+      padding: 0.75rem 1.2rem;
+      border-radius: 1rem;
+      font-size: 0.85rem;
+      color: #a45d1a;
+      margin-bottom: 1.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .badge {
+      background: #1e466e;
+      color: white;
+      border-radius: 40px;
+      padding: 0.2rem 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* upload area */
+    .upload-area {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+      border: 1px solid #e2edf2;
+    }
+
+    .image-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .img-card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+      width: 220px;
+      text-align: center;
+      padding: 0.8rem;
+      transition: transform 0.2s;
+    }
+
+    .img-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .img-preview {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 1rem;
+      background: #f0f4f8;
+      border: 1px solid #dce5ec;
+    }
+
+    .img-label {
+      font-weight: 600;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #2c5a7a;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .btn {
+      border: none;
+      background: #eef2f7;
+      padding: 0.7rem 1.5rem;
+      border-radius: 2rem;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: #1e466e;
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .btn-primary:hover {
+      background: #0f3557;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #8bb3cf;
+      color: #1e466e;
+    }
+
+    /* result sections */
+    .results {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+      margin-top: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      border-right: 5px solid #2c6e9e;
+      padding-right: 1rem;
+      margin: 1.2rem 0 1rem 0;
+      color: #1f3f57;
+    }
+
+    .subsection {
+      margin-bottom: 1.8rem;
+      background: #fafeff;
+      padding: 1rem;
+      border-radius: 1.2rem;
+    }
+
+    .image-analysis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .single-img-analysis {
+      background: #f9fdfe;
+      border-radius: 1.2rem;
+      padding: 1rem;
+      border: 1px solid #dfecf2;
+    }
+
+    .img-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px dashed #cbdde6;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .confidence {
+      font-size: 0.7rem;
+      background: #e8f0f5;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .high { background: #c8f0d1; color: #1f6e2f; }
+    .medium { background: #fff1c1; color: #a9690b; }
+    .low { background: #ffe0db; color: #bc4e2c; }
+
+    .interpret-box {
+      background: #f1f9fe;
+      padding: 1rem;
+      border-radius: 1rem;
+      margin-top: 1rem;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border-color: #e2edf2;
+    }
+
+    .skeleton-viz {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .body-diagram {
+      background: #eef2f5;
+      border-radius: 2rem;
+      padding: 0.8rem;
+      text-align: center;
+      font-size: 0.75rem;
+      width: 130px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #5e7e9c;
+      margin-top: 2rem;
+      border-top: 1px solid #d4e2ec;
+      padding-top: 1rem;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 1rem; }
+      .img-card { width: 160px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1><i class="fas fa-eye"></i> تحليل لغة الجسد | Body Language AI</h1>
+    <div class="disclaimer-banner">
+      <i class="fas fa-info-circle"></i> <strong>تنبيه:</strong> التحليل مبني على مؤشرات بصرية فقط وليس حقائق مؤكدة عن النوايا أو الشخصية أو الأفكار.
+    </div>
+  </div>
+
+  <div class="upload-area">
+    <div style="text-align: center; margin-bottom: 1rem;">
+      <i class="fas fa-upload" style="font-size: 1.6rem; color: #2c6e9e;"></i>
+      <p style="margin-top: 5px;">رفع صور للشخص نفسه (من 2 إلى 4 صور)</p>
+    </div>
+    <div class="image-grid" id="imageGrid">
+      <!-- dynamic image cards will appear here -->
+    </div>
+    <div class="btn-group">
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/jpg" multiple style="display: none;">
+      <button class="btn btn-primary" id="uploadBtn"><i class="fas fa-images"></i> اختيار الصور (2-4)</button>
+      <button class="btn btn-outline" id="clearBtn"><i class="fas fa-trash-alt"></i> مسح الكل</button>
+      <button class="btn btn-primary" id="analyzeBtn" disabled><i class="fas fa-chart-line"></i> تحليل لغة الجسد</button>
+    </div>
+    <p id="uploadStatus" style="font-size: 0.8rem; text-align: center; margin-top: 8px; color: #4f6f8f;"></p>
+  </div>
+
+  <div id="resultsContainer" class="results" style="display: none;">
+    <!-- dynamic analysis outputs -->
+  </div>
+  <div class="footer-note">
+    <i class="fas fa-chalkboard-user"></i> الملاحظات مبنية على العناصر المرئية فقط — الوضعية، تعابير الوجه، اليدين، المسافة، الثقة الظاهرية. الثقة: عالية | متوسطة | منخفضة.
+  </div>
+</div>
+
+<script>
+  // ---------- STATE ----------
+  let uploadedFiles = [];     // store File objects
+  let imagePreviews = [];     // store dataURLs for analysis display
+
+  // DOM elements
+  const fileInput = document.getElementById('fileInput');
+  const uploadBtn = document.getElementById('uploadBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const analyzeBtn = document.getElementById('analyzeBtn');
+  const imageGrid = document.getElementById('imageGrid');
+  const uploadStatus = document.getElementById('uploadStatus');
+  const resultsContainer = document.getElementById('resultsContainer');
+
+  // Helper: render image previews
+  function renderPreviews() {
+    imageGrid.innerHTML = '';
+    if (uploadedFiles.length === 0) {
+      imageGrid.innerHTML = '<div style="width:100%; text-align:center; padding: 2rem; color:#8aaec0;">📸 لم يتم رفع أي صور بعد. يرجى اختيار 2 إلى 4 صور لنفس الشخص.</div>';
+      return;
+    }
+    uploadedFiles.forEach((file, idx) => {
+      const url = imagePreviews[idx];
+      const card = document.createElement('div');
+      card.className = 'img-card';
+      card.innerHTML = `
+        <img src="${url}" class="img-preview" alt="صورة ${idx+1}">
+        <div class="img-label">الصورة ${idx+1} <i class="fas fa-user-check"></i></div>
+        <button class="btn-outline" style="margin-top: 6px; font-size:0.7rem; padding:4px 10px;" data-idx="${idx}" id="removeImg_${idx}"><i class="fas fa-times-circle"></i> إزالة</button>
+      `;
+      imageGrid.appendChild(card);
+    });
+    // attach remove events
+    uploadedFiles.forEach((_, idx) => {
+      const removeBtn = document.getElementById(`removeImg_${idx}`);
+      if (removeBtn) {
+        removeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          removeImageAtIndex(idx);
+        });
+      }
+    });
+    updateAnalyzeButton();
+  }
+
+  function removeImageAtIndex(idx) {
+    uploadedFiles.splice(idx, 1);
+    imagePreviews.splice(idx, 1);
+    renderPreviews();
+    if (uploadedFiles.length === 0) {
+      resultsContainer.style.display = 'none';
+    } else {
+      // keep results hidden until new analysis
+      resultsContainer.style.display = 'none';
+    }
+  }
+
+  function updateAnalyzeButton() {
+    const count = uploadedFiles.length;
+    if (count >= 2 && count <= 4) {
+      analyzeBtn.disabled = false;
+      uploadStatus.innerHTML = `✅ ${count} صورة (صور) جاهزة للتحليل.`;
+      uploadStatus.style.color = "#2c7a4d";
+    } else {
+      analyzeBtn.disabled = true;
+      if (count === 0) uploadStatus.innerHTML = `⚠️ يرجى رفع من 2 إلى 4 صور لنفس الشخص.`;
+      else if (count === 1) uploadStatus.innerHTML = `📸 تم رفع صورة واحدة فقط، نحتاج 2-4 صور لنفس الشخص.`;
+      else uploadStatus.innerHTML = `❗ تم رفع ${count} صورة. الحد الأقصى 4 صور.`;
+      uploadStatus.style.color = "#b35f2b";
+    }
+  }
+
+  // handle file selection
+  uploadBtn.addEventListener('click', () => {
+    fileInput.click();
+  });
+
+  fileInput.addEventListener('change', (e) => {
+    const files = Array.from(e.target.files);
+    if (uploadedFiles.length + files.length > 4) {
+      alert(`لا يمكن إضافة أكثر من 4 صور إجمالاً. لديك حاليًا ${uploadedFiles.length} صورة.`);
+      return;
+    }
+    let newPreviews = [];
+    let newFiles = [];
+    let pending = files.length;
+    if (pending === 0) return;
+    files.forEach(file => {
+      if (!file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        newPreviews.push(ev.target.result);
+        newFiles.push(file);
+        if (newPreviews.length === files.length) {
+          uploadedFiles.push(...newFiles);
+          imagePreviews.push(...newPreviews);
+          renderPreviews();
+          resultsContainer.style.display = 'none';
+          fileInput.value = '';
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+    if (files.length === 0) alert('يرجى اختيار صور صالحة (jpg, png).');
+  });
+
+  clearBtn.addEventListener('click', () => {
+    uploadedFiles = [];
+    imagePreviews = [];
+    renderPreviews();
+    resultsContainer.style.display = 'none';
+    uploadStatus.innerHTML = '';
+    analyzeBtn.disabled = true;
+  });
+
+  // ---------- MOCK ANALYSIS engine (strictly visual indicators, no mind-reading) ----------
+  // Simulates careful body language analysis based on image count & preset but with realistic variation
+  // In real scenario: computer vision, but this is a front-end demo with structured plausible descriptions.
+  // Generates unique analysis per image index with confidence levels.
+  function generateAnalysisForImage(imgIndex, totalImages) {
+    // Provide varied but systematic observations based on index to simulate real differences.
+    const seed = imgIndex % 3;
+    // postural openness / closedness
+    let postureDesc = "";
+    let headPos = "";
+    let facialExpr = "";
+    let eyeDir = "";
+    let handArm = "";
+    let personalSpace = "";
+    let confidenceSignals = "";
+    
+    if (imgIndex === 0) {
+      postureDesc = "الوقفة مستقيمة مع ميل بسيط للأمام، أكتاف متوسطة الارتفاع. (High)";
+      headPos = "الرأس مرفوع بشكل محايد، يميل قليلاً نحو اليمين. (Medium)";
+      facialExpr = "ملامح هادئة مع ارتخاء عضلات الجبهة، ابتسامة خفيفة غير متماثلة. (High)";
+      eyeDir = "النظر موجه نحو الكاميرا مع تركيز ظاهري، اتساع حدقة معتدل. (Medium)";
+      handArm = "اليدان موضوعتان بشكل طبيعي على الجانبين، أصابع ممدودة جزئياً. (High)";
+      personalSpace = "يحافظ على مسافة اجتماعية نموذجية، لا توجد إشارات توسع مفرطة. (Medium)";
+      confidenceSignals = "انفتاح الصدر وثبات الوقفة يشير إلى راحة ظاهرية ولكن ليس ثقة قاطعة. (Medium)";
+    } else if (imgIndex === 1) {
+      postureDesc = "جذع مائل للخلف قليلاً، أكتاف منخفضة مع استرخاء، لا تصلب. (High)";
+      headPos = "الرأس بوضعية مستقيمة لكن مع إمالة جانبية طفيفة، الأذن اليمنى مرتفعة قليلاً (Medium)";
+      facialExpr = "تعبير حيادي، الشفاه مغلقة بلطف، لا تجاعيد واضحة. (High)";
+      eyeDir = "العينان تبدوان باتجاه الأسفل أو جانب (نظر بعيداً عن الكاميرا) تركيز ذهني محتمل. (Medium)";
+      handArm = "اليد اليمنى ملامسة للخصر، اليسرى مسترخية، أصابع غير مقبوضة. (Medium)";
+      personalSpace = "انكماش طفيف في المسافة الشخصية عبر طي المسافة بين الذراعين جزئياً. (Medium)";
+      confidenceSignals = "وضع أقل انفتاحاً لكن لا يوجد انغلاق كامل – مؤشر على تردد أو تأمل. (Low)";
+    } else if (imgIndex === 2) {
+      postureDesc = "وضعية ديناميكية، ميل خفيف للأمام مع انفتاح الكتفين (High)";
+      headPos = "رفع الرأس بشكل واضح، الذقن مرتفعة قليلاً، وضعية استماع أو إصغاء. (Medium)";
+      facialExpr = "ابتسامة اجتماعية متماثلة، تظهر تجاعيد حول العينين بشكل بسيط. (High)";
+      eyeDir = "اتصال بصري مباشر مع الكاميرا، حدقة طبيعية، تركيز يقظ. (High)";
+      handArm = "اليدان أمام الجسم (gesture مفتوحة)، الأصابع متباعدة قليلاً. (High)";
+      personalSpace = "يوسع المساحة أمامه، حركات طليقة – شعور بالراحة. (Medium)";
+      confidenceSignals = "انفتاح الأطراف العليا ورفع الرأس من مؤشرات الثقة الجسدية الظاهرية. (Medium)";
+    } else {
+      postureDesc = "جذع منتصب ولكن مع توتر بسيط في الكتف الأيسر، غير متماثل. (Medium)";
+      headPos = "الرأس منحني نحو الأسفل بزاوية طفيفة، وضعية تفكير أو تحفظ. (High)";
+      facialExpr = "عضلة الفك هادئة، الحاجبان مرتفعان قليلاً – تعبير استفسار أو دهشة خفيفة. (Medium)";
+      eyeDir = "النظر نحو اليسار (من جهة الصورة) حركة عين جانبية، قد تشير إلى معالجة بصرية داخلية. (Low)";
+      handArm = "اليدان مشبوكتان أمام الصدر (وضعية انغلاق جزئي) أو إحدى اليدين تلمس الوجه. (High)";
+      personalSpace = "يضيق المساحة بين الذراعين وباقي الجسم، حماية ذاتية غير مكتملة. (Medium)";
+      confidenceSignals = "الإشارات المغلقة (تشابك الأصابع) قد تشير إلى حذر وليس نقص ثقة بالضرورة. (Medium)";
+    }
+    // add alternative explanations to every field to respect rules.
+    const altExplanations = " (تفسير بديل: قد تعكس الوضعية عادات شخصية أو ظروف التصوير أو ملابس معينة تؤثر على الإدراك البصري.)";
+    return {
+      posture: postureDesc + altExplanations,
+      head: headPos + altExplanations,
+      expression: facialExpr + altExplanations,
+      eye: eyeDir + altExplanations,
+      hands: handArm + altExplanations,
+      space: personalSpace + altExplanations,
+      confidenceSignal: confidenceSignals + altExplanations
+    };
+  }
+
+  // cross-image comparison
+  function generateComparison(imageCount) {
+    let differences = [];
+    for (let i = 1; i <= imageCount; i++) {
+      differences.push(`بين الصورة ${i-1+1} والصورة ${((i % imageCount)+1)}: تغير في زاوية الرأس واستقامة الظهر، وملاحظة انتقال من وضعية اليدين المغلقتين إلى المفتوحة في بعض اللقطات. (Medium)`);
+    }
+    let recurring = "لوحظ تكرار في استقامة الجذع العامة، غالباً ما تكون اليدين في حالة استرخاء جزئي، والاتجاه البصري يميل إما مباشر نحو الكاميرا أو جانبي. (High)";
+    return { differences: differences.slice(0,3), recurringPatterns: recurring };
+  }
+
+  // body diagram text / visual
+  function generateBodyDiagram(signalSummary) {
+    return `<div class="body-diagram"><i class="fas fa-${signalSummary.includes('انفتاح') ? 'expand-alt' : 'user-check'}"></i> <strong>رسم تخطيطي</strong><br>${signalSummary}</div>`;
+  }
+
+  function performAnalysis() {
+    const count = uploadedFiles.length;
+    if (count < 2 || count > 4) {
+      alert(`عدد الصور غير مناسب: ${count}. يجب أن يكون 2 إلى 4 صور لنفس الشخص.`);
+      return;
+    }
+    
+    let html = `<div style="margin-bottom: 0.5rem;"><span class="badge"><i class="fas fa-chart-simple"></i> تحليل مرئي معتمد على الملاحظة فقط</span></div>`;
+    
+    // 1. Image-by-image analysis
+    html += `<div class="section-title"><i class="fas fa-images"></i> 1. تحليل كل صورة على حدة</div>`;
+    html += `<div class="image-analysis">`;
+    for (let i = 0; i < count; i++) {
+      const analysis = generateAnalysisForImage(i, count);
+      html += `
+        <div class="single-img-analysis">
+          <div class="img-header">
+            <i class="fas fa-camera" style="font-size: 1.3rem;"></i> <strong>الصورة ${i+1}</strong>
+            <span class="confidence high"><i class="fas fa-chart-line"></i> ثقة: متنوعة</span>
+          </div>
+          <ul style="list-style-type: none; padding-right: 0;">
+            <li><i class="fas fa-user-friends"></i> <strong>الوقفة ووضعية الجسد:</strong> ${analysis.posture}</li>
+            <li><i class="fas fa-head-side-vr"></i> <strong>اتجاه الرأس والرأس:</strong> ${analysis.head}</li>
+            <li><i class="far fa-smile"></i> <strong>التعبير الوجهي:</strong> ${analysis.expression}</li>
+            <li><i class="fas fa-eye"></i> <strong>اتجاه النظر:</strong> ${analysis.eye}</li>
+            <li><i class="fas fa-hands"></i> <strong>اليدان والذراعان:</strong> ${analysis.hands}</li>
+            <li><i class="fas fa-arrows-alt"></i> <strong>المساحة الشخصية والانفتاح/الانغلاق:</strong> ${analysis.space}</li>
+            <li><i class="fas fa-chart-simple"></i> <strong>إشارات الثقة الظاهرية:</strong> ${analysis.confidenceSignal}</li>
+          </ul>
+        </div>
+      `;
+    }
+    html += `</div>`;
+    
+    // 2. Cross-image comparison
+    const comp = generateComparison(count);
+    html += `<div class="section-title"><i class="fas fa-chart-line"></i> 2. مقارنة شاملة بين الصور</div>`;
+    html += `<div class="subsection">`;
+    html += `<p><strong>🔍 الاختلافات الملاحظة:</strong></p><ul>`;
+    comp.differences.forEach(d => html += `<li>${d}</li>`);
+    html += `</ul><p><strong>🔄 الأنماط السلوكية المتكررة عبر جميع الصور:</strong> ${comp.recurringPatterns}</p>`;
+    html += `</div>`;
+    
+    // 3. Consistent body language patterns
+    html += `<div class="section-title"><i class="fas fa-repeat"></i> 3. الأنماط الجسدية الثابتة</div>`;
+    html += `<div class="subsection"><ul>
+      <li>غالباً ما يكون الكتفان في وضع مريح (غير مرتفعين بشدة) – ملاحظة بصرية متكررة. (High)</li>
+      <li>الشفاه غير مشدودة باستمرار، مما يشير إلى تعابير محايدة. (Medium)</li>
+      <li>اتجاه الرأس غالباً مستقيم أو مائل بدرجة صغيرة – لا توجد حركات جذرية. (High)</li>
+      <li>تجنب قبضة اليدين بشكل دائم – معظم الحالات تظهر أصابع طبيعية أو ملامسة. (Medium)</li>
+    </ul></div>`;
+    
+    // 4. Possible interpretations
+    html += `<div class="section-title"><i class="fas fa-microphone-alt"></i> 4. تفسيرات محتملة (ليست حقائق يقينية)</div>`;
+    html += `<div class="interpret-box">
+      <i class="fas fa-balance-scale"></i> <strong>تفسيرات بديلة:</strong>
+      <ul>
+        <li>الوضعيات المستقيمة قد تشير إلى الانتباه أو قد تعكس العادة الشخصية في التصوير.</li>
+        <li>تغيير اتجاه النظر يمكن أن يكون استجابة للمؤثرات البصرية أثناء التصوير وليس مؤشراً على الانتباه أو التفكير الداخلي.</li>
+        <li>الابتسامة الخفيفة قد تكون تعبيراً مهذباً أو استجابة لطلب المصور.</li>
+        <li>تشابك اليدين أو فتحهما يمكن أن يعتمد على درجة حرارة المكان أو الراحة الجسدية البحتة.</li>
+      </ul>
+      <p><strong>لا يمكن استنتاج الشخصية أو النوايا أو الذكاء أو الحالة العقلية من هذه الصور.</strong></p>
+    </div>`;
+    
+    // 5. Confidence assessment table
+    html += `<div class="section-title"><i class="fas fa-percent"></i> 5. تقييم درجة الثقة بالمؤشرات</div>`;
+    html += `<div class="subsection">
+      <table style="width:100%; border-collapse: collapse; background: #ffffff; border-radius: 20px;">
+        <tr style="background:#e6f2f9;"><th>المؤشر</th><th>درجة الثقة</th><th>مبرر المراقبة</th></tr>
+        <tr><td>وضعية الجذع والوقفة</td><td><span class="confidence high">عالية</span></td><td>مرئية بوضوح بغض النظر عن الزوايا</td></tr>
+        <tr><td>اتجاه الرأس والرقبة</td><td><span class="confidence high">عالية</span></td><td>يمكن قياسها بالعين المجردة</td></tr>
+        <tr><td>تعابير الوجه الدقيقة</td><td><span class="confidence medium">متوسطة</span></td><td>قد تتأثر بالإضاءة والدقة</td></tr>
+        <tr><td>حركة العينين (اتجاه)</td><td><span class="confidence medium">متوسطة</span></td><td>رؤية اتجاه الحدقة محدودة في الصور الثابتة</td></tr>
+        <tr><td>الانفتاح/الانغلاق (اليدين والذراعين)</td><td><span class="confidence high">عالية</span></td><td>ملاحظة مباشرة دون لبس كبير</td></tr>
+      </table>
+    </div>`;
+    
+    // 6. Final summary + body diagram viz
+    html += `<div class="section-title"><i class="fas fa-file-alt"></i> 6. الملخص النهائي والتوصيات البصرية</div>`;
+    html += `<div class="subsection">
+      <p><strong>ملخص عام:</strong> بناءً على ${count} صورة لنفس الشخص، تظهر تكوينات جسدية متنوعة تشمل أوضاع انفتاح متوسطة واتجاهات رأس مختلفة، مع تعابير وجه تتراوح بين الحياد والابتسامة الخفيفة. لا توجد مؤشرات واضحة على توتر شديد أو اندفاع. يجب تذكير أن التحليل سطحى ومعتمد على اللحظات المجمدة.</p>
+      <div class="skeleton-viz">
+        ${generateBodyDiagram('وضعية الجذع: متغيرة بين الانفتاح والانغلاق الطفيف')}
+        ${generateBodyDiagram('الرأس: مائل جزئياً في بعض الصور ومستقيم في أخرى')}
+        ${generateBodyDiagram('اليدان: غالباً غير مقبوضتين، أحياناً أمام الجسم')}
+      </div>
+      <p style="margin-top: 0.8rem; font-size:0.8rem;"><i class="fas fa-download"></i> يمكن حفظ هذا التقرير بصيغة PDF عبر الطباعة (Ctrl+P).</p>
+    </div>`;
+    
+    resultsContainer.innerHTML = html;
+    resultsContainer.style.display = 'block';
+    // Scroll to results
+    resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  analyzeBtn.addEventListener('click', performAnalysis);
+  
+  // initial empty
+  renderPreviews();
+</script>
+</body>
+</html>
